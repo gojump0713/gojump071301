@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이춘성 | ICT 전략 · 비즈니스 개발 전문가</title>
+  <meta name="description" content="ICT R&D 기획, 마케팅 전략, 비즈니스 개발 전문가 이춘성의 개인 소개 페이지입니다.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a2332;
+      --ink-soft: #46556e;
+      --accent: #0a66c2;
+      --accent-deep: #084d92;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --line: #e3e9f1;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg, #0d1b2e 0%, #133a63 55%, #0a66c2 100%);
+      color: #fff;
+      padding: 96px 24px 120px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -120px; top: -120px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: 80px; bottom: -160px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero .greeting {
+      display: inline-block;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9ec9f5;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .hero h1 .name { color: #7fc0ff; }
+    .hero p.tagline {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      color: #c9dcf2;
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+    .hero .links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+    .btn-primary { background: #fff; color: var(--accent-deep); }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+
+    /* ===== Layout ===== */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 72px 0; }
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 32px;
+    }
+
+    /* ===== Expertise cards ===== */
+    .expertise { margin-top: -64px; position: relative; z-index: 2; padding-top: 0; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 6px 24px rgba(13, 35, 67, 0.07);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(13, 35, 67, 0.12); }
+    .card .icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e8f1fb, #d4e6f9);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .card p { font-size: 0.95rem; color: var(--ink-soft); }
+
+    /* ===== Experience list ===== */
+    .exp-list { display: flex; flex-direction: column; gap: 16px; }
+    .exp-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .exp-item .marker {
+      flex-shrink: 0;
+      width: 10px; height: 10px;
+      margin-top: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(10, 102, 194, 0.12);
+    }
+    .exp-item p { color: var(--ink-soft); }
+    .exp-item strong { color: var(--ink); }
+
+    /* ===== Strength points ===== */
+    .points { background: #0d1b2e; color: #fff; }
+    .points .section-label { color: #7fc0ff; }
+    .point-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .point {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .point .num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #7fc0ff;
+      margin-bottom: 14px;
+    }
+    .point h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; line-height: 1.5; }
+    .point p { font-size: 0.93rem; color: #aebfd6; }
+
+    /* ===== Keywords ===== */
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-deep);
+    }
+
+    /* ===== Contact / Footer ===== */
+    .contact { text-align: center; }
+    .contact p { color: var(--ink-soft); max-width: 520px; margin: 0 auto 28px; }
+    .contact .links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .contact .btn-primary { background: var(--accent); color: #fff; }
+    .contact .btn-ghost { background: #fff; color: var(--accent-deep); border: 1px solid var(--line); }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #8a99b0;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="greeting">Welcome · 반갑습니다</span>
+      <h1>안녕하세요,<br>ICT 전략 전문가 <span class="name">이춘성</span>입니다.</h1>
+      <p class="tagline">
+        ICT 분야 R&amp;D 기획부터 마케팅 전략, 비즈니스 개발과 파트너십 설계까지 —
+        기술과 비즈니스를 잇는 가교 역할을 해왔습니다.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="http://blog.naver.com/gojump0713" target="_blank" rel="noopener">📝 개인 블로그</a>
+        <a class="btn btn-ghost" href="https://github.com/gojump0713" target="_blank" rel="noopener">GitHub 프로필</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Expertise -->
+  <section class="expertise">
+    <div class="container">
+      <div class="card-grid">
+        <div class="card">
+          <div class="icon">🚀</div>
+          <h3>R&amp;D 기획 · 컨설팅</h3>
+          <p>ICT 분야 R&amp;D 기획, 마케팅 전략 및 컨설팅, 비즈니스 개발 및 파트너십 설계에 대한 풍부한 경험을 보유하고 있습니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🏛️</div>
+          <h3>정책위원회 활동</h3>
+          <p>클라우드컴퓨팅, 데스크탑가상화, 블록체인, 4차산업, e비즈니스 관련 여러 정부 · 협회 · 포럼 정책위원회를 수행했습니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🧭</div>
+          <h3>경영 리더십</h3>
+          <p>IT 기업 경영 분야에서 전략수립, 세일즈, 마케팅, 지식관리, 관리 경영을 아우르는 리더십을 발휘해 왔습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section>
+    <div class="container">
+      <div class="section-label">Experience</div>
+      <h2>주요 경력 및 활동</h2>
+      <div class="exp-list">
+        <div class="exp-item">
+          <span class="marker"></span>
+          <p><strong>ICT 분야 R&amp;D 기획, 마케팅 전략 및 컨설팅,</strong> 비즈니스 개발 및 파트너십 설계에 대한 풍부한 실무 경험</p>
+        </div>
+        <div class="exp-item">
+          <span class="marker"></span>
+          <p><strong>클라우드컴퓨팅 · 데스크탑가상화 · 블록체인 · 4차산업 · e비즈니스</strong> 관련 여러 정부 / 협회 / 포럼 정책위원회 수행</p>
+        </div>
+        <div class="exp-item">
+          <span class="marker"></span>
+          <p><strong>IT 기업 경영 분야 리더십</strong> — 전략수립, 세일즈, 마케팅, 지식관리, 관리 경영 전반</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strength Points -->
+  <section class="points">
+    <div class="container">
+      <div class="section-label">Strengths</div>
+      <h2>핵심 역량 3 Points</h2>
+      <div class="point-grid">
+        <div class="point">
+          <div class="num">POINT 01</div>
+          <h3>고퀄리티 자료 작성 역량</h3>
+          <p>취득한 정보를 분석하여, 필요한 목적에 따라 효율적인 형태로 명확히 표현하는 고퀄리티 자료 작성 역량을 보유하고 있습니다.</p>
+        </div>
+        <div class="point">
+          <div class="num">POINT 02</div>
+          <h3>트렌드 분석 · 신사업 발굴</h3>
+          <p>국내외 기술 및 서비스 트렌드와 자료 분석을 토대로, 조직에 필요한 기술 습득과 정책 분석으로 대응책 마련 및 신사업 발굴 역량을 보유하고 있습니다.</p>
+        </div>
+        <div class="point">
+          <div class="num">POINT 03</div>
+          <h3>빠른 결과물 도출</h3>
+          <p>체계적인 자료 관리와 지속적인 논리적 사고력 연습으로 빠른 결과물을 도출하는 역량을 보유하고 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keywords -->
+  <section>
+    <div class="container">
+      <div class="section-label">Keywords</div>
+      <h2>전문 분야 키워드</h2>
+      <div class="tags">
+        <span class="tag">ICT R&amp;D 기획</span>
+        <span class="tag">마케팅 전략</span>
+        <span class="tag">비즈니스 개발</span>
+        <span class="tag">파트너십 설계</span>
+        <span class="tag">클라우드컴퓨팅</span>
+        <span class="tag">데스크탑가상화</span>
+        <span class="tag">블록체인</span>
+        <span class="tag">4차산업</span>
+        <span class="tag">e비즈니스</span>
+        <span class="tag">정책 분석</span>
+        <span class="tag">경영 전략</span>
+        <span class="tag">지식관리</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2>함께 이야기 나눠요</h2>
+      <p>기술 트렌드, 신사업, 파트너십에 대한 이야기라면 언제든 환영합니다.<br>블로그와 GitHub에서 더 많은 활동을 확인하실 수 있습니다.</p>
+      <div class="links">
+        <a class="btn btn-primary" href="http://blog.naver.com/gojump0713" target="_blank" rel="noopener">📝 네이버 블로그 방문하기</a>
+        <a class="btn btn-ghost" href="https://github.com/gojump0713" target="_blank" rel="noopener">GitHub 보러가기</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 이춘성 (gojump0713) · <a href="http://blog.naver.com/gojump0713" target="_blank" rel="noopener">blog.naver.com/gojump0713</a>
+  </footer>
+
+</body>
+</html>
